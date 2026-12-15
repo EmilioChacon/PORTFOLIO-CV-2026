@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 const FACETS = ['home', 'csm', 'fde']
 const SECTIONS = ['doors', 'nowBefore', 'pillars', 'projects', 'experience', 'skillsEducation', 'contact']
 const INTERNAL_LINKS = ['/', '/csm/', '/fde/']
+const ASSET_PATH = /^\/[\w./-]+\.(png|jpe?g|webp|avif|svg)$/i
 
 const BLOCKED_TERMS = ['vulnerab', 'exploit', 'breach', 'pentest', 'penetration test', 'cve-', 'security incident', 'security issue']
 const AVAILABILITY_PHRASES = ['open to work', 'available for', 'ready for interviews']
@@ -79,8 +80,8 @@ function checkStrings(bundle, blockedNames, errors) {
     if (names.some((n) => lower.includes(n))) errors.push(`${path}: blocked name found`)
     if (CONTACT_PATTERN.test(value)) errors.push(`${path}: phone, email or PDF link is not allowed`)
     if (PLACEHOLDER_PATTERN.test(value)) errors.push(`${path}: placeholder text`)
-    if (value.startsWith('/') && !INTERNAL_LINKS.includes(value)) {
-      errors.push(`${path}: internal link "${value}" must be one of ${INTERNAL_LINKS.join(', ')}`)
+    if (value.startsWith('/') && !INTERNAL_LINKS.includes(value) && !ASSET_PATH.test(value)) {
+      errors.push(`${path}: internal link "${value}" must be one of ${INTERNAL_LINKS.join(', ')} or an image in public/`)
     }
   }
 }

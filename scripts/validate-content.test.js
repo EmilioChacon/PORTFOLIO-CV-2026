@@ -121,6 +121,12 @@ describe('validateContent', () => {
     expect(validateContent(good)).toEqual([])
   })
 
+  it('accepts an image path in public/, such as the profile photo', () => {
+    const b = validFixture()
+    b.profile.photo = '/photo.jpg'
+    expect(validateContent(b)).toEqual([])
+  })
+
   it('rejects a track page that lacks one of its keywords', () => {
     const b = validFixture()
     b.facets.csm.lead = 'Implementation of API integrations.'
