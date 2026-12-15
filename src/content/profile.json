@@ -3,7 +3,10 @@
   "shortName": "Emilio Chacón",
   "location": "Madrid, Spain",
   "workMode": "Remote (EMEA)",
-  "languages": ["English C1 (Cambridge)", "Spanish (native)"],
+  "languages": [
+    "English C1 (Cambridge)",
+    "Spanish (native)"
+  ],
   "links": {
     "linkedin": "https://www.linkedin.com/in/emilio-dlp-chacon/",
     "github": "https://github.com/EmilioChacon",
@@ -14,5 +17,10 @@
     "company": "Kinnovis",
     "since": "Nov 2026",
     "context": "SaaS + IoT access control"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "lead": "Send me a message and I'll get back to you."
   }
 }
