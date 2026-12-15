@@ -53,3 +53,11 @@ describe.each(ENTRIES)('$file entry', ({ facet, file }) => {
     expect(html).not.toMatch(/tel:|mailto:|\.pdf/i)
   })
 })
+
+describe('favicon', () => {
+  it("is the site's own olive monogram, not the Vite template logo", () => {
+    const svg = readFileSync(new URL('../../public/favicon.svg', import.meta.url), 'utf8').toLowerCase()
+    expect(svg).toContain('#4f5940')
+    expect(svg).not.toContain('#863bff')
+  })
+})
