@@ -25,3 +25,7 @@ dist-ssr
 
 # SPEC
 00.SPEC
+.env
+
+# Local-only list of names the content validator must block (never commit)
+src/content/blocklist.local.json

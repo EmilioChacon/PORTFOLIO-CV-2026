@@ -1,0 +1,23 @@
+{
+  "home": {
+    "meta": {
+      "title": "Emilio De La Peña Chacón · Technical CSM & customer-facing engineer",
+      "description": "Technical Customer Success Manager and former full-stack developer. I take B2B SaaS customers from signed contract to go-live, and I build and debug the integrations myself.",
+      "path": "/"
+    }
+  },
+  "csm": {
+    "meta": {
+      "title": "Emilio De La Peña Chacón · Technical Customer Success Manager",
+      "description": "Technical Customer Success Manager for B2B SaaS: onboarding, implementations, data migrations and hands-on troubleshooting of APIs and integrations.",
+      "path": "/csm/"
+    }
+  },
+  "fde": {
+    "meta": {
+      "title": "Emilio De La Peña Chacón · Forward Deployed Engineer",
+      "description": "Customer-facing engineer: REST and webhook integrations, Node.js and TypeScript, Stripe, and AI workflows with Claude Code, built next to the customer.",
+      "path": "/fde/"
+    }
+  }
+}
