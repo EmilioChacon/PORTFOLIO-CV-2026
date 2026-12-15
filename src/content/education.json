@@ -1,0 +1,21 @@
+{
+  "education": [
+    {
+      "title": "Higher VET Diploma in Multiplatform Application Development (DAM)",
+      "institution": "DigitechFP",
+      "period": "2024 – 2026"
+    },
+    { "title": "Degree in Human Nutrition", "institution": "University of Alicante", "period": "2018 – 2022" }
+  ],
+  "certifications": [
+    { "title": "Claude Code in Action", "issuer": "Anthropic (Claude Academy)", "date": "Nov 2026" },
+    { "title": "Claude Code 101", "issuer": "Anthropic (Claude Academy)", "date": "Nov 2026" },
+    { "title": "Claude 101", "issuer": "Anthropic (Claude Academy)", "date": "Oct 2026" },
+    { "title": "Build with AI 2026 (attendee)", "issuer": "Google", "date": "Mar 2026" },
+    { "title": "Introduction to Java", "issuer": "JetBrains Academy", "date": "Feb 2026" }
+  ],
+  "languages": [
+    { "name": "English", "level": "C1 (Cambridge)" },
+    { "name": "Spanish", "level": "Native" }
+  ]
+}

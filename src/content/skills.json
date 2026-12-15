@@ -1,0 +1,17 @@
+{
+  "customerSuccess": {
+    "label": "Customer success",
+    "items": ["Customer onboarding", "Implementation & go-live", "Data migration", "Account management", "Stakeholder management", "Process improvement"]
+  },
+  "technical": { "label": "Technical", "items": ["REST APIs", "Webhooks", "SQL", "Stripe", "Node.js", "TypeScript"] },
+  "aiWorkflows": { "label": "AI workflows", "items": ["Claude Code", "AI-assisted troubleshooting", "AI-assisted documentation"] },
+  "waysOfWorking": { "label": "Ways of working", "items": ["Scrum", "Documentation", "Notion"] },
+  "languagesFrameworks": {
+    "label": "Languages & frameworks",
+    "items": ["TypeScript", "JavaScript", "Node.js (NestJS)", "React", "Java (Spring Boot)", "Elixir (Phoenix)"]
+  },
+  "integrations": { "label": "Integrations", "items": ["REST", "Webhooks", "Stripe", "OpenAPI / Swagger"] },
+  "dataInfra": { "label": "Data & infrastructure", "items": ["PostgreSQL", "SQL", "Docker", "Git", "Linux", "Fly.io"] },
+  "ai": { "label": "AI", "items": ["Claude Code (skills, subagents, hooks)", "AI-native SDLC"] },
+  "customerFacing": { "label": "Customer-facing", "items": ["Onboarding", "Training", "Stakeholder management"] }
+}

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "validate": "node scripts/validate-content.mjs",
-    "prebuild": "",
+    "prebuild": "npm run validate",
     "build": "vite build",
     "lint": "eslint .",
     "test": "vitest run",

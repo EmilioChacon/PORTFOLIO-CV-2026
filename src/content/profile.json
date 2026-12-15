@@ -1,0 +1,18 @@
+{
+  "name": "Emilio De La Peña Chacón",
+  "shortName": "Emilio Chacón",
+  "location": "Madrid, Spain",
+  "workMode": "Remote (EMEA)",
+  "languages": ["English C1 (Cambridge)", "Spanish (native)"],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/emilio-dlp-chacon/",
+    "github": "https://github.com/EmilioChacon",
+    "repo": "https://github.com/EmilioChacon/PORTFOLIO-CV-2026"
+  },
+  "now": {
+    "role": "IT Customer Success Manager",
+    "company": "Kinnovis",
+    "since": "Nov 2026",
+    "context": "SaaS + IoT access control"
+  }
+}
