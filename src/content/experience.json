@@ -1,11 +1,12 @@
 [
   {
     "id": "kinnovis-csm",
+    "group": "kinnovis",
     "company": "Kinnovis",
+    "about": "Award-winning self-storage software: rentals, billing and access control in one platform.",
     "role": "IT Customer Success Manager",
     "start": "Nov 2026",
     "mode": "Remote · Full-time",
-    "summary": "Kinnovis builds SaaS and IoT access control for self-storage operators. I own customer success for Kypiq, Kinnovis Manager and Kinnovis Access.",
     "bullets": [
       "Manage a portfolio of B2B customers across Europe and Latin America, from onboarding to go-live and ongoing support.",
       { "metric": "portfolio-size" },
@@ -18,8 +19,11 @@
   },
   {
     "id": "kinnovis-dev",
-    "company": "Kinnovis",
-    "role": "Full Stack Developer & Technical Solutions (Kypiq)",
+    "group": "kinnovis",
+    "company": "Kypiq",
+    "about": "Self-storage management software that lets operators across Spain rent units 24/7 and run their sites autonomously.",
+    "role": "Full Stack Developer & Technical Support",
+    "skillsLabel": "Tech stack",
     "start": "Jul 2026",
     "end": "Oct 2026",
     "mode": "Remote · Full-time",
@@ -39,6 +43,7 @@
   },
   {
     "id": "alicante-futura",
+    "skillsLabel": "Tech stack",
     "company": "Alicante Futura",
     "role": "Junior Software Developer & Scrum Master",
     "start": "Mar 2026",
