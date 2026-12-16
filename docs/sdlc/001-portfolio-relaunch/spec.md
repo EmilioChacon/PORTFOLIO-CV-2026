@@ -3,6 +3,9 @@
 From: [`intent.md`](intent.md) · Design system: [`../design-system.md`](../design-system.md)
 Author: Claude, reviewed by Emilio · Status: **approved** · 2026-12-15
 
+> **Partly replaced by [Spec 002](../002-design-revision/spec.md)** (pages, header, hero and
+> experience). See its §1.2 for the requirements that changed.
+
 ## 1. Requirements
 
 | ID | Requirement |
