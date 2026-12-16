@@ -4,9 +4,9 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-const FACETS = ['home', 'csm', 'fde']
-const SECTIONS = ['doors', 'nowBefore', 'pillars', 'projects', 'experience', 'skillsEducation', 'contact']
-const INTERNAL_LINKS = ['/', '/csm/', '/fde/']
+const FACETS = ['csm', 'fde']
+const SECTIONS = ['pillars', 'projects', 'experience', 'skillsEducation', 'contact']
+const INTERNAL_LINKS = ['/', '/fde/']
 const ASSET_PATH = /^\/[\w./-]+\.(png|jpe?g|webp|avif|svg)$/i
 
 const BLOCKED_TERMS = ['vulnerab', 'exploit', 'breach', 'pentest', 'penetration test', 'cve-', 'security incident', 'security issue']
@@ -55,6 +55,7 @@ function checkStructure(bundle, errors) {
     for (const p of f.projectIds ?? []) check(errors, projectIds.has(p), `facets.${id}.projectIds: unknown project "${p}"`)
     for (const g of f.skillGroups ?? []) check(errors, skills?.[g], `facets.${id}.skillGroups: unknown skill group "${g}"`)
     for (const m of f.metricIds ?? []) check(errors, metricIds.has(m), `facets.${id}.metricIds: unknown metric "${m}"`)
+    for (const l of f.profileLinks ?? []) check(errors, profile?.links?.[l], `facets.${id}.profileLinks: unknown profile link "${l}"`)
   }
 
   for (const [i, e] of (experience ?? []).entries()) {

@@ -4,7 +4,7 @@ import { content } from '../content/index.js'
 import { Section } from './ui.jsx'
 import { GitHubIcon, LinkedInIcon } from './icons.jsx'
 
-// Field names must match the hidden static form in index.html, csm/index.html and fde/index.html.
+// Field names must match the hidden static form in index.html and fde/index.html.
 const EMPTY = { name: '', email: '', company: '', message: '', 'bot-field': '' }
 
 const inputClass =

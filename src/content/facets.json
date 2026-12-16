@@ -1,51 +1,9 @@
 {
-  "home": {
-    "meta": {
-      "title": "Emilio De La Peña Chacón · Technical CSM & customer-facing engineer",
-      "description": "Technical Customer Success Manager and former full-stack developer. I take B2B SaaS customers from signed contract to go-live, and I build and debug the integrations myself.",
-      "path": "/"
-    },
-    "headline": "I speak engineering and business.",
-    "lead": "I'm Emilio. I take B2B SaaS customers from signed contract to a product their team actually uses, and when something breaks, I read the logs and the code myself. Today I'm an IT Customer Success Manager at Kinnovis; before that I was a full-stack developer on the same product.",
-    "chips": [],
-    "doors": [
-      {
-        "label": "Track 01",
-        "title": "Technical Customer Success Manager",
-        "text": "Onboarding, implementations and hands-on troubleshooting for B2B SaaS customers.",
-        "chips": ["Onboarding & go-live", "APIs & integrations", "Process improvement"],
-        "cta": "See the CSM profile",
-        "href": "/csm/"
-      },
-      {
-        "label": "Track 02",
-        "title": "Forward Deployed Engineer",
-        "text": "Customer-facing engineering: integrations, APIs and AI workflows, built next to the customer.",
-        "chips": ["REST & webhooks", "Node.js / TypeScript", "AI workflows"],
-        "cta": "See the FDE profile",
-        "href": "/fde/"
-      }
-    ],
-    "nowBefore": {
-      "now": "IT Customer Success Manager at Kinnovis (SaaS + IoT access control)",
-      "before": [
-        "Full-stack developer (Kypiq)",
-        "Junior developer & Scrum Master (Alicante Futura)",
-        "Airport passenger services",
-        "Own nutrition practice"
-      ]
-    },
-    "pillars": [],
-    "sections": ["doors", "nowBefore", "contact"],
-    "projectIds": [],
-    "skillGroups": [],
-    "metricIds": []
-  },
   "csm": {
     "meta": {
       "title": "Emilio De La Peña Chacón · Technical Customer Success Manager",
       "description": "Technical Customer Success Manager for B2B SaaS: onboarding, implementations, data migrations and hands-on troubleshooting of APIs and integrations.",
-      "path": "/csm/"
+      "path": "/"
     },
     "eyebrow": "Technical Customer Success Manager",
     "headline": "From signed contract to a product your customer's team actually uses.",
@@ -69,10 +27,16 @@
         "body": "I talk to developers as a developer (Node.js, TypeScript, Stripe, webhooks, SQL), to Product about what customers need, and to CEOs and heads of operations in terms of adoption and value."
       }
     ],
-    "sections": ["pillars", "experience", "skillsEducation", "contact"],
-    "projectIds": [],
+    "sections": ["pillars", "projects", "experience", "skillsEducation", "contact"],
+    "projectIds": ["mi-diario-financiero", "airportops", "this-portfolio"],
     "skillGroups": ["customerSuccess", "technical", "aiWorkflows", "waysOfWorking"],
-    "metricIds": ["portfolio-size"]
+    "metricIds": ["portfolio-size"],
+    "profileLinks": ["linkedin", "github"],
+    "crossLink": {
+      "text": "Looking for a Forward Deployed Engineer?",
+      "label": "See my FDE profile",
+      "href": "/fde/"
+    }
   },
   "fde": {
     "meta": {
@@ -105,6 +69,12 @@
     "sections": ["pillars", "projects", "experience", "skillsEducation", "contact"],
     "projectIds": ["mi-diario-financiero", "airportops", "this-portfolio"],
     "skillGroups": ["languagesFrameworks", "integrations", "dataInfra", "ai", "customerFacing"],
-    "metricIds": []
+    "metricIds": [],
+    "profileLinks": ["github"],
+    "crossLink": {
+      "text": "Looking for a Technical Customer Success Manager?",
+      "label": "See my CSM profile",
+      "href": "/"
+    }
   }
 }

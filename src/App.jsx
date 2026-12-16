@@ -1,8 +1,6 @@
 import { getFacet } from './content/index.js'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import FacetDoors from './components/FacetDoors.jsx'
-import NowBefore from './components/NowBefore.jsx'
 import Pillars from './components/Pillars.jsx'
 import ProjectIndex from './components/ProjectIndex.jsx'
 import Experience from './components/Experience.jsx'
@@ -11,8 +9,6 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 
 const SECTIONS = {
-  doors: FacetDoors,
-  nowBefore: NowBefore,
   pillars: Pillars,
   projects: ProjectIndex,
   experience: Experience,

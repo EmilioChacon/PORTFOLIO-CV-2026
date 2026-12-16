@@ -23,6 +23,22 @@
   to = "https://www.youtube.com/watch?v=AM_FFu9dAJQ"
   status = 301
 
+# The CSM profile moved to the home page.
+[[redirects]]
+  from = "/csm/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/csm"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/csm/*"
+  to = "/"
+  status = 301
+
 [[redirects]]
   from = "/gracias.html"
   to = "/"

@@ -4,7 +4,7 @@ import App from './App.jsx'
 import { SECTION_ANCHORS } from './sections.js'
 import facets from './content/facets.json'
 
-describe.each(['home', 'csm', 'fde'])('App on the %s page', (facet) => {
+describe.each(['csm', 'fde'])('App on the %s page', (facet) => {
   it('has exactly one h1, the facet headline', () => {
     render(<App facet={facet} />)
     const h1s = screen.getAllByRole('heading', { level: 1 })
@@ -25,10 +25,9 @@ describe.each(['home', 'csm', 'fde'])('App on the %s page', (facet) => {
 })
 
 describe('App specifics', () => {
-  it('home links to both track pages', () => {
-    const { container } = render(<App facet="home" />)
-    expect(container.querySelector('main a[href="/csm/"]')).not.toBeNull()
-    expect(container.querySelector('main a[href="/fde/"]')).not.toBeNull()
+  it.each(['csm', 'fde'])('lists all three projects on the %s page', (facet) => {
+    render(<App facet={facet} />)
+    expect(screen.getAllByRole('link', { name: /Mi Diario Financiero|AirportOps|This portfolio/ })).toHaveLength(3)
   })
 
   it('fde lists the projects with their public links', () => {

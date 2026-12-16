@@ -36,15 +36,18 @@ function validFixture() {
       now: { role: 'IT Customer Success Manager', company: 'Acme', since: 'Nov 2026' },
     },
     facets: {
-      home: facet('/', { sections: ['doors', 'contact'], doors: [{ href: '/csm/' }, { href: '/fde/' }] }),
-      csm: facet('/csm/', {
+      csm: facet('/', {
         eyebrow: 'Technical Customer Success Manager',
         lead: 'Onboarding and implementation of API integrations.',
+        profileLinks: ['linkedin', 'github'],
+        crossLink: { text: 'Looking for the other profile?', label: 'See it', href: '/fde/' },
       }),
       fde: facet('/fde/', {
         lead: 'REST and webhook integration work in TypeScript, plus AI workflows.',
         projectIds: ['p1'],
         sections: ['projects', 'contact'],
+        profileLinks: ['github'],
+        crossLink: { text: 'Looking for the other profile?', label: 'See it', href: '/' },
       }),
     },
     experience: [{ id: 'e1', company: 'Acme', role: 'CSM', start: 'Nov 2026', bullets: ['Did things.'] }],
@@ -95,7 +98,7 @@ describe('validateContent', () => {
 
   it('rejects availability announcements', () => {
     const b = validFixture()
-    b.facets.home.lead = 'Open to work in Europe'
+    b.facets.csm.lead = 'Open to work in Europe'
     expect(validateContent(b)).not.toEqual([])
   })
 
@@ -113,12 +116,24 @@ describe('validateContent', () => {
 
   it('rejects an internal link without a trailing slash, accepts known pages and anchors', () => {
     const bad = validFixture()
-    bad.facets.home.doors[0].href = '/csm'
+    bad.facets.csm.crossLink.href = '/fde'
     expect(validateContent(bad)).not.toEqual([])
 
     const good = validFixture()
-    good.facets.home.doors.push({ href: '#contact' })
+    good.facets.csm.crossLink.href = '#contact'
     expect(validateContent(good)).toEqual([])
+  })
+
+  it('rejects a link to /csm/, which now redirects to the home page', () => {
+    const b = validFixture()
+    b.facets.fde.crossLink.href = '/csm/'
+    expect(validateContent(b)).not.toEqual([])
+  })
+
+  it('rejects a profile link id that profile.links lacks', () => {
+    const b = validFixture()
+    b.facets.fde.profileLinks = ['twitter']
+    expect(validateContent(b).join('\n')).toContain('twitter')
   })
 
   it('accepts an image path in public/, such as the profile photo', () => {

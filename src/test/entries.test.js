@@ -1,13 +1,12 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { JSDOM } from 'jsdom'
 import facets from '../content/facets.json'
 
 const SITE = 'https://emiliochacon.dev'
 const ENTRIES = [
-  { facet: 'home', file: 'index.html' },
-  { facet: 'csm', file: 'csm/index.html' },
+  { facet: 'csm', file: 'index.html' },
   { facet: 'fde', file: 'fde/index.html' },
 ]
 
@@ -51,6 +50,12 @@ describe.each(ENTRIES)('$file entry', ({ facet, file }) => {
 
   it('contains no phone, email or PDF links', () => {
     expect(html).not.toMatch(/tel:|mailto:|\.pdf/i)
+  })
+})
+
+describe('pages', () => {
+  it('no longer has a /csm/ entry (the CSM profile is the home page)', () => {
+    expect(existsSync(new URL('../../csm/index.html', import.meta.url))).toBe(false)
   })
 })
 

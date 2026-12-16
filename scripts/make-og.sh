@@ -20,7 +20,6 @@ render() {
 }
 
 mkdir -p public/og
-render home 'Technical CSM & customer-facing engineer'
 render csm 'Technical Customer Success Manager'
 render fde 'Forward Deployed Engineer'
 echo "OG images written to public/og/"

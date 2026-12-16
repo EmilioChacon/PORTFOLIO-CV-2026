@@ -9,7 +9,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        csm: 'csm/index.html',
         fde: 'fde/index.html',
       },
     },
