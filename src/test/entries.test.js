@@ -38,6 +38,10 @@ describe.each(ENTRIES)('$file entry', ({ facet, file }) => {
     expect(attr('link[rel="canonical"]', 'href')).toBe(`${SITE}${meta.path}`)
   })
 
+  it('uses the white page background as its theme color', () => {
+    expect(attr('meta[name="theme-color"]', 'content')).toBe('#FFFFFF')
+  })
+
   it('holds the hidden static Netlify form with the same fields as the React form', () => {
     const form = doc.querySelector('form[name="contact"]')
     expect(form).not.toBeNull()

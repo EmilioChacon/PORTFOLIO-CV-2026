@@ -6,7 +6,7 @@ adapted to Tailwind CSS v4 (`@theme`) and corrected for accessibility.
 
 ## Personality
 
-Warm editorial minimalism: a linen-paper canvas, olive and terracotta accents, hairline
+Warm editorial minimalism: a white canvas (the white of the Stitch header), olive and terracotta accents, hairline
 borders instead of heavy shadows. It should read as measured and precise, not as a template.
 Light mode only at launch.
 
@@ -18,8 +18,9 @@ from the Stitch export are dropped.
 ```css
 @theme {
   /* Surfaces */
-  --color-canvas: #FAF8F6;        /* page background */
+  --color-canvas: #FFFFFF;        /* page background (white since spec 002) */
   --color-surface: #FFFFFF;       /* cards, inputs */
+  --color-surface-subtle: #F6F3EF;/* pill bars and date pills in the timeline */
   --color-surface-tinted: #F3EFEA;/* recessed panels, secondary hover */
   --color-border: #E6E2DC;        /* hairlines */
 
@@ -78,8 +79,9 @@ Astro build use Inter, and Raleway's default old-style numerals hurt dates and f
 
 | Component | Spec |
 |---|---|
-| **Primary button** | olive fill, canvas text, `radius-md`, padding `0.75rem 1.5rem`; hover `olive-deep` |
-| **Secondary button** | transparent, 1px `ink` border, ink text; hover `surface-tinted` |
+| **Header** | floating bar, sticky 1rem from the top, max width 64rem, fully rounded, `surface` at 90% with a blur, 1px `border`. Name (to `#about`), section menu (from 768px up; the section in view gets an `olive-deep` underline) and a small primary button "Get in touch" |
+| **Primary button** | olive fill, white text, fully rounded, padding `0.75rem 1.5rem` (small: `0.5rem 1rem`); hover `olive-deep` |
+| **Secondary button** | transparent, 1px `border`, ink text, fully rounded; hover `surface-tinted` |
 | **Editorial link** | olive text with an underline that grows on hover |
 | **Chip** | pill, `label` type, padding `0.25rem 0.75rem`. Olive variant (`olive-subtle` / `olive`), terracotta variant (`terracotta-subtle` / `terracotta-ink`), neutral variant (`canvas` / `ink-muted`, `border`) |
 | **Card** | `surface`, 1px `border`, `radius-xl`; hover: border to `slate` plus `shadow-lift` (only when the card is a link) |

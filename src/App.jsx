@@ -26,7 +26,7 @@ export default function App({ facet }) {
       >
         Skip to content
       </a>
-      <Header facet={facet} />
+      <Header />
       <main id="main">
         <Hero view={view} />
         {view.sections.map((key) => {

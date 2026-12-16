@@ -52,17 +52,22 @@ export function ChipList({ items, tone }) {
 }
 
 const BUTTON_VARIANTS = {
-  primary: 'bg-olive text-canvas hover:bg-olive-deep',
-  secondary: 'border border-ink text-ink hover:bg-surface-tinted',
+  primary: 'bg-olive text-surface hover:bg-olive-deep',
+  secondary: 'border border-border text-ink hover:bg-surface-tinted',
 }
 
-export function ButtonLink({ href, variant = 'primary', external = false, children }) {
+const BUTTON_SIZES = {
+  md: 'px-6 py-3 text-body-md',
+  sm: 'px-4 py-2 text-body-sm',
+}
+
+export function ButtonLink({ href, variant = 'primary', size = 'md', external = false, children }) {
   const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   return (
     <a
       href={href}
       {...externalProps}
-      className={`inline-flex items-center gap-2 rounded-md px-6 py-3 text-body-md font-semibold transition-colors ${BUTTON_VARIANTS[variant]}`}
+      className={`inline-flex shrink-0 items-center gap-2 rounded-full font-semibold transition-colors ${BUTTON_SIZES[size]} ${BUTTON_VARIANTS[variant]}`}
     >
       {children}
       {external && <ArrowUpRight aria-hidden="true" className="size-4" />}

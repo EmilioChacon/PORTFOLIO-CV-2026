@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react'
 import { content } from '../content/index.js'
+import { SECTION_ANCHORS } from '../sections.js'
 import { ButtonLink, ChipList, Container, Eyebrow } from './ui.jsx'
 import NowCard from './NowCard.jsx'
 import { LinkedInIcon } from './icons.jsx'
@@ -8,7 +9,7 @@ export default function Hero({ view }) {
   const { profile } = content
   const isTrack = view.id !== 'home'
   return (
-    <section id="top" className="pt-10 pb-16 md:pt-16 md:pb-20">
+    <section id={SECTION_ANCHORS.hero} className="pt-10 pb-16 md:pt-16 md:pb-20">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <p className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-label font-semibold uppercase text-ink-muted">

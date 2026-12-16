@@ -18,6 +18,17 @@
     "since": "Nov 2026",
     "context": "SaaS + IoT access control"
   },
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "cta": {
+    "primary": "Get in touch",
+    "secondary": "More about me"
+  },
   "contact": {
     "eyebrow": "Contact",
     "title": "Get in touch",

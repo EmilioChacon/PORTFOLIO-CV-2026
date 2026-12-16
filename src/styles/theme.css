@@ -1,8 +1,9 @@
 /* Design tokens: "Warm Editorial Craft". Source of truth: docs/sdlc/design-system.md */
 @theme {
   /* Surfaces */
-  --color-canvas: #faf8f6;
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
+  --color-surface-subtle: #f6f3ef;
   --color-surface-tinted: #f3efea;
   --color-border: #e6e2dc;
 

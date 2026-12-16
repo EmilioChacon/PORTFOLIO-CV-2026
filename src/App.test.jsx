@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import App from './App.jsx'
 import { SECTION_ANCHORS } from './sections.js'
 import facets from './content/facets.json'
@@ -17,9 +17,15 @@ describe.each(['csm', 'fde'])('App on the %s page', (facet) => {
     expect(container.querySelector('a[href$=".pdf"], a[href^="mailto:"], a[href^="tel:"]')).toBeNull()
   })
 
+  it('every menu link points to a section on the page', () => {
+    render(<App facet={facet} />)
+    const links = within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link')
+    for (const link of links) expect(document.querySelector(link.getAttribute('href'))).not.toBeNull()
+  })
+
   it('renders the sections in the order given by facets.json', () => {
     const { container } = render(<App facet={facet} />)
-    const ids = [...container.querySelectorAll('main > section')].map((s) => s.id).filter((id) => id !== 'top')
+    const ids = [...container.querySelectorAll('main > section')].map((s) => s.id).filter((id) => id !== SECTION_ANCHORS.hero)
     expect(ids).toEqual(facets[facet].sections.map((s) => SECTION_ANCHORS[s]))
   })
 })
