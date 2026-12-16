@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { getFacet } from './content/index.js'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -16,8 +17,21 @@ const SECTIONS = {
   contact: Contact,
 }
 
+// The browser looks for a URL anchor (/#contact) before React has drawn the sections,
+// so after the first render scroll to it ourselves.
+function scrollToUrlAnchor() {
+  let id
+  try {
+    id = decodeURIComponent(window.location.hash.slice(1))
+  } catch {
+    return
+  }
+  if (id) document.getElementById(id)?.scrollIntoView()
+}
+
 export default function App({ facet }) {
   const view = getFacet(facet)
+  useEffect(scrollToUrlAnchor, [])
   return (
     <>
       <a

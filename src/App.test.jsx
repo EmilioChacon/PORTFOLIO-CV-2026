@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import App from './App.jsx'
 import { SECTION_ANCHORS } from './sections.js'
@@ -31,6 +31,33 @@ describe.each(['csm', 'fde'])('App on the %s page', (facet) => {
 })
 
 describe('App specifics', () => {
+  function withHash(hash, check) {
+    const scrollIntoView = vi.fn()
+    Element.prototype.scrollIntoView = scrollIntoView
+    window.history.replaceState(null, '', `/${hash}`)
+    try {
+      check(scrollIntoView)
+    } finally {
+      window.history.replaceState(null, '', '/')
+      delete Element.prototype.scrollIntoView
+    }
+  }
+
+  it('scrolls to the section named in the URL after the first render', () => {
+    withHash('#experience', (scrollIntoView) => {
+      render(<App facet="csm" />)
+      expect(scrollIntoView).toHaveBeenCalledTimes(1)
+      expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById('experience'))
+    })
+  })
+
+  it('ignores a malformed anchor in the URL', () => {
+    withHash('#%E0%A4%A', (scrollIntoView) => {
+      expect(() => render(<App facet="csm" />)).not.toThrow()
+      expect(scrollIntoView).not.toHaveBeenCalled()
+    })
+  })
+
   it('fde never links to LinkedIn', () => {
     const { container } = render(<App facet="fde" />)
     expect(container.querySelector('a[href*="linkedin.com"]')).toBeNull()
