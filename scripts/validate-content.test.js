@@ -34,6 +34,8 @@ function validFixture() {
       languages: ['English (C1)'],
       links: { linkedin: 'https://www.linkedin.com/in/x/', github: 'https://github.com/x' },
       now: { role: 'IT Customer Success Manager', company: 'Acme', since: 'Nov 2026' },
+      timeZone: 'Europe/Madrid',
+      facts: [{ label: 'Based in', value: 'Madrid, Spain' }],
     },
     facets: {
       csm: facet('/', {
@@ -128,6 +130,18 @@ describe('validateContent', () => {
     const b = validFixture()
     b.facets.fde.crossLink.href = '/csm/'
     expect(validateContent(b)).not.toEqual([])
+  })
+
+  it('rejects an unknown time zone', () => {
+    const b = validFixture()
+    b.profile.timeZone = 'Mars/Base'
+    expect(validateContent(b).join('\n')).toContain('timeZone')
+  })
+
+  it('rejects an empty facts strip', () => {
+    const b = validFixture()
+    b.profile.facts = []
+    expect(validateContent(b).join('\n')).toContain('facts')
   })
 
   it('rejects a profile link id that profile.links lacks', () => {

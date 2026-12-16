@@ -12,9 +12,6 @@ describe('getFacet', () => {
     expect(first.items).toContain('Customer onboarding')
   })
 
-  it('resolves approved metrics by id', () => {
-    expect(getFacet('csm').metrics.map((m) => m.id)).toEqual(['portfolio-size'])
-  })
 
   it('throws on an unknown facet', () => {
     expect(() => getFacet('nope')).toThrow(/nope/)
@@ -23,6 +20,11 @@ describe('getFacet', () => {
 
 describe('bulletsFor', () => {
   const dev = content.experience.find((e) => e.id === 'kinnovis-dev')
+  const kinnovisCsm = content.experience.find((e) => e.id === 'kinnovis-csm')
+
+  it('shows the portfolio-size metric as the second bullet of the CSM role', () => {
+    expect(bulletsFor(kinnovisCsm, 'csm')[1]).toBe(content.metrics.find((m) => m.id === 'portfolio-size').text)
+  })
 
   it('replaces metric references with the approved metric text', () => {
     expect(bulletsFor(dev, 'csm')).toContain(content.metrics.find((m) => m.id === 'diagnosis-time').text)

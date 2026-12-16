@@ -30,6 +30,16 @@ function* walkStrings(value, path) {
   }
 }
 
+function isTimeZone(value) {
+  if (typeof value !== 'string') return false
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: value })
+    return true
+  } catch {
+    return false
+  }
+}
+
 function check(errors, condition, message) {
   if (!condition) errors.push(message)
 }
@@ -39,6 +49,8 @@ function checkStructure(bundle, errors) {
   check(errors, profile?.name, 'profile.name is required')
   check(errors, profile?.links?.linkedin && profile?.links?.github, 'profile.links.linkedin and profile.links.github are required')
   check(errors, profile?.now?.role && profile?.now?.company && profile?.now?.since, 'profile.now needs role, company and since')
+  check(errors, isTimeZone(profile?.timeZone), `profile.timeZone "${profile?.timeZone}" is not a time zone Intl accepts`)
+  check(errors, Array.isArray(profile?.facts) && profile.facts.length > 0, 'profile.facts needs at least one fact')
 
   const projectIds = new Set((projects ?? []).map((p) => p.id))
   const metricIds = new Set((metrics ?? []).map((m) => m.id))

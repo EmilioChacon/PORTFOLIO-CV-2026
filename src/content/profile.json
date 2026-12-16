@@ -2,6 +2,8 @@
   "name": "Emilio De La Peña Chacón",
   "shortName": "Emilio Chacón",
   "location": "Madrid, Spain",
+  "city": "Madrid",
+  "timeZone": "Europe/Madrid",
   "workMode": "Remote (EMEA)",
   "languages": [
     "English C1 (Cambridge)",
@@ -16,8 +18,13 @@
     "role": "IT Customer Success Manager",
     "company": "Kinnovis",
     "since": "Nov 2026",
-    "context": "SaaS + IoT access control"
+    "about": "Award-winning self-storage software: one platform for rentals, billing and access control, trusted by facilities across Europe and beyond."
   },
+  "facts": [
+    { "label": "Based in", "value": "Madrid, Spain" },
+    { "label": "Works", "value": "Remote · EMEA" },
+    { "label": "Languages", "value": "English C1 · Spanish" }
+  ],
   "nav": {
     "about": "About",
     "projects": "Projects",
