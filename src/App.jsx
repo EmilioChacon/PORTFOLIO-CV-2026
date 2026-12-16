@@ -34,7 +34,7 @@ export default function App({ facet }) {
           return <SectionComponent key={key} view={view} />
         })}
       </main>
-      <Footer />
+      <Footer view={view} />
     </>
   )
 }

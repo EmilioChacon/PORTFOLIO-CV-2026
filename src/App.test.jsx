@@ -31,6 +31,33 @@ describe.each(['csm', 'fde'])('App on the %s page', (facet) => {
 })
 
 describe('App specifics', () => {
+  it('fde never links to LinkedIn', () => {
+    const { container } = render(<App facet="fde" />)
+    expect(container.querySelector('a[href*="linkedin.com"]')).toBeNull()
+  })
+
+  it('csm links to LinkedIn and GitHub', () => {
+    const { container } = render(<App facet="csm" />)
+    expect(container.querySelector('a[href*="linkedin.com"]')).not.toBeNull()
+    expect(container.querySelector('a[href="https://github.com/EmilioChacon"]')).not.toBeNull()
+  })
+
+  it.each([
+    ['csm', ['/fde/']],
+    ['fde', ['/']],
+  ])('the %s page links to the other page only from the footer cross-link', (facet, expected) => {
+    const { container } = render(<App facet={facet} />)
+    expect([...container.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href'))).toEqual(expected)
+  })
+
+  it.each([
+    ['csm', /See my FDE profile/, '/fde/'],
+    ['fde', /See my CSM profile/, '/'],
+  ])('shows the cross-link on the %s page', (facet, name, href) => {
+    render(<App facet={facet} />)
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
+  })
+
   it.each(['csm', 'fde'])('lists all three projects on the %s page', (facet) => {
     render(<App facet={facet} />)
     expect(screen.getAllByRole('link', { name: /Mi Diario Financiero|AirportOps|This portfolio/ })).toHaveLength(3)

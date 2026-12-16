@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { MapPin, Send } from 'lucide-react'
 import { content } from '../content/index.js'
 import { Section } from './ui.jsx'
-import { GitHubIcon, LinkedInIcon } from './icons.jsx'
+import { profileLinksFor } from './profileLinks.js'
 
 // Field names must match the hidden static form in index.html and fde/index.html.
 const EMPTY = { name: '', email: '', company: '', message: '', 'bot-field': '' }
@@ -21,7 +21,7 @@ function Field({ id, label, children }) {
   )
 }
 
-export default function Contact() {
+export default function Contact({ view }) {
   const { profile } = content
   const [values, setValues] = useState(EMPTY)
   const [status, setStatus] = useState('idle')
@@ -51,18 +51,14 @@ export default function Contact() {
         <div className="lg:col-span-5">
           <p className="text-body-lg text-ink-muted">{profile.contact.lead}</p>
           <ul className="mt-8 space-y-4 text-body-md">
-            <li>
-              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-olive">
-                <LinkedInIcon className="size-4 text-olive" />
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-olive">
-                <GitHubIcon className="size-4 text-olive" />
-                GitHub
-              </a>
-            </li>
+            {profileLinksFor(view).map(({ id, href, label, Icon }) => (
+              <li key={id}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-olive">
+                  <Icon className="size-4 text-olive" />
+                  {label}
+                </a>
+              </li>
+            ))}
             <li className="inline-flex items-center gap-3 text-ink-muted">
               <MapPin aria-hidden="true" className="size-4 text-olive" />
               {profile.location} · {profile.workMode}
@@ -107,7 +103,7 @@ export default function Contact() {
           <p role="status" aria-live="polite" className="text-body-sm">
             {status === 'sent' && <span className="text-olive">Thanks — your message is on its way.</span>}
             {status === 'error' && (
-              <span className="text-terracotta-ink">Something went wrong. Please try again or reach me on LinkedIn.</span>
+              <span className="text-terracotta-ink">Something went wrong. Please try again in a moment.</span>
             )}
           </p>
         </form>
