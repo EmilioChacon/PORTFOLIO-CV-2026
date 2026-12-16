@@ -85,11 +85,11 @@ Astro build use Inter, and Raleway's default old-style numerals hurt dates and f
 | **Editorial link** | olive text with an underline that grows on hover |
 | **Chip** | pill, `label` type, padding `0.25rem 0.75rem`. Olive variant (`olive-subtle` / `olive`), terracotta variant (`terracotta-subtle` / `terracotta-ink`), neutral variant (`canvas` / `ink-muted`, `border`) |
 | **Card** | `surface`, 1px `border`, `radius-xl`; hover: border to `slate` plus `shadow-lift` (only when the card is a link) |
-| **Location chip** | neutral chip with a pin icon: "Madrid, Spain · Remote (EMEA)" |
-| **Now card** | stands in for the photo card in the hero while there is no photo: current role, since, work mode, languages |
+| **Clock line** | above the hero title: "It's **07:14** in Madrid · 6 h ahead of you (01:14 your time)", `body-md` in `ink-muted` with the time in bold `ink`; computed in the browser, refreshed every 30 s, not a live region |
+| **Facts strip** | under the hero buttons: three label/value pairs (`label` type in `terracotta-ink`, value in `ink`) split by hairlines, stacked on phones |
 | **Pillar card** | eyebrow "01", title, 2–3 lines of body, optional chips at the bottom |
 | **Index row** | list row with a hairline divider: `slate` numeral, semibold title, short description, chips on the right (they stack on mobile) |
-| **Timeline item** | role and company, terracotta-ink date pill, bullets |
+| **Timeline** | rail with one dot per card (olive with a ring for the current card, `slate` outline otherwise). Each role: title, **company** · mode, optional italic one-liner, a date pill on the right (olive when current, `surface-subtle` otherwise) with the computed length under it, bullets with olive dots (approved metrics: terracotta dot, ink text) and a `surface-subtle` pill bar labelled "Tech stack" or "Skills" |
 | **Input** | `surface`, 1px `border`, `radius-md`; focus border `olive`, visible focus ring for keyboard users |
 
 Icons: `lucide-react` (already a dependency), 16–20px, `ink-muted` or `olive`.
@@ -104,6 +104,6 @@ Icons: `lucide-react` (already a dependency), 16–20px, `ink-muted` or `olive`.
 
 ## Deviations from the Stitch screen
 
-- No photo at launch: the "Now" card replaces it (see spec R10).
+- No photo yet: the hero is a single column until `profile.photo` is set (spec 002, R11).
 - No "Download CV" button and no "status: ready for interviews" box (privacy, spec R8).
-- Section content changes per track page; the visual language is the same.
+- The location pill is replaced by the clock line and the facts strip (spec 002).

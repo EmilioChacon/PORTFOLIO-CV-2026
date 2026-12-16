@@ -1,10 +1,9 @@
 # emiliochacon.dev
 
-Source of [emiliochacon.dev](https://emiliochacon.dev): a three-page site about my work in
+Source of [emiliochacon.dev](https://emiliochacon.dev): a two-page site about my work in
 Technical Customer Success and customer-facing engineering.
 
-- `/`: home
-- `/csm/`: Technical Customer Success Manager
+- `/`: Technical Customer Success Manager (`/csm/` redirects here)
 - `/fde/`: Forward Deployed Engineer
 
 Built with React 19, Vite and Tailwind CSS 4, hosted on Netlify. All copy lives in
