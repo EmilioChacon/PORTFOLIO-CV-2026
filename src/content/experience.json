@@ -1,0 +1,90 @@
+[
+  {
+    "id": "kinnovis-csm",
+    "group": "kinnovis",
+    "company": "Kinnovis",
+    "about": "Award-winning self-storage software: rentals, billing and access control in one platform.",
+    "role": "IT Customer Success Manager",
+    "start": "Nov 2026",
+    "mode": "Remote · Full-time",
+    "bullets": [
+      "Manage a portfolio of B2B customers across Europe and Latin America, from onboarding to go-live and ongoing support.",
+      { "metric": "portfolio-size" },
+      "Lead implementations of SaaS and IoT access control: platform setup, billing, integrations and remote configuration of on-site hardware.",
+      "Run data migrations from customers' previous systems and train their teams on the platform.",
+      "Turn recurring onboarding issues into templates that make every new setup faster.",
+      "Work in English and Spanish with customers' leadership and operations teams, and keep the internal team aligned on every project."
+    ],
+    "skills": ["Customer success", "Onboarding", "Data migration", "Stakeholder management", "REST APIs"]
+  },
+  {
+    "id": "kinnovis-dev",
+    "group": "kinnovis",
+    "company": "Kypiq",
+    "about": "Self-storage management software that lets operators across Spain rent units 24/7 and run their sites autonomously.",
+    "role": "Full Stack Developer & Technical Support",
+    "skillsLabel": "Tech stack",
+    "start": "Jul 2026",
+    "end": "Oct 2026",
+    "mode": "Remote · Full-time",
+    "bullets": [
+      "Handled onboarding, data migrations and technical support for customers alongside product development.",
+      { "metric": "diagnosis-time" },
+      "Built billing and e-invoicing integrations (Stripe, webhooks, certified e-invoicing).",
+      "Turned recurring support issues into reusable fixes: clearer error messages and setup templates."
+    ],
+    "fdeBullets": [
+      "Built billing and e-invoicing integrations (Stripe, webhooks, certified e-invoicing).",
+      { "metric": "diagnosis-time" },
+      "Handled onboarding, data migrations and technical support for customers alongside product development.",
+      "Turned recurring support issues into reusable fixes: clearer error messages and setup templates."
+    ],
+    "skills": ["Node.js", "TypeScript", "REST APIs", "Stripe", "Webhooks", "Claude Code"]
+  },
+  {
+    "id": "alicante-futura",
+    "skillsLabel": "Tech stack",
+    "company": "Alicante Futura",
+    "role": "Junior Software Developer & Scrum Master",
+    "start": "Mar 2026",
+    "end": "Jun 2026",
+    "mode": "Hybrid · Internship",
+    "bullets": [
+      "As Scrum Master, led the daily ceremonies, managed the backlog and removed blockers to deliver an MVP, acting as the bridge between stakeholders and the dev team.",
+      "Built backend services with Node.js (NestJS) and TypeScript, with JWT authentication and PostgreSQL persistence.",
+      "Set up interactive API documentation with Swagger (OpenAPI) and a modular, clean-code architecture.",
+      "Built React and Next.js interfaces with reusable components.",
+      "Managed development and deployment environments with Docker containers."
+    ],
+    "fdeBullets": [
+      "Built backend services with Node.js (NestJS) and TypeScript, with JWT authentication and PostgreSQL persistence.",
+      "Set up interactive API documentation with Swagger (OpenAPI) and a modular, clean-code architecture.",
+      "Built React and Next.js interfaces with reusable components.",
+      "Managed development and deployment environments with Docker containers.",
+      "As Scrum Master, led the daily ceremonies, managed the backlog and removed blockers to deliver an MVP, acting as the bridge between stakeholders and the dev team."
+    ],
+    "skills": ["NestJS", "TypeScript", "PostgreSQL", "Docker", "Scrum"]
+  },
+  {
+    "id": "azul-handling",
+    "company": "Azul Handling",
+    "role": "Passenger Service Agent",
+    "start": "Jun 2024",
+    "end": "Mar 2026",
+    "mode": "On-site · Part-time",
+    "bullets": [
+      "Customer-facing airport operations under time pressure: solved check-in and boarding issues in real time on tight turnarounds."
+    ],
+    "skills": ["Customer service", "Time management"]
+  },
+  {
+    "id": "nutrition-practice",
+    "company": "emiliochacon.com",
+    "role": "Dietitian-Nutritionist",
+    "start": "May 2023",
+    "end": "May 2024",
+    "mode": "Online · Self-employed",
+    "bullets": ["Ran my own online practice: client acquisition, onboarding and follow-up."],
+    "skills": ["Client onboarding", "Productivity"]
+  }
+]

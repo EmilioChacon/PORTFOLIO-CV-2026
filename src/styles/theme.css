@@ -1,0 +1,61 @@
+/* Design tokens: "Warm Editorial Craft". Source of truth: docs/sdlc/design-system.md */
+@theme {
+  /* Surfaces */
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f6f3ef;
+  --color-surface-tinted: #f3efea;
+  --color-border: #e6e2dc;
+
+  /* Ink */
+  --color-ink: #262626;
+  --color-ink-muted: #45483f;
+
+  /* Accents (terracotta and slate are decoration only: never text under 18px) */
+  --color-olive: #4f5940;
+  --color-olive-deep: #3e4632;
+  --color-olive-subtle: #edf0e8;
+  --color-terracotta: #bf8975;
+  --color-terracotta-ink: #815342;
+  --color-terracotta-subtle: #f9efea;
+  --color-slate: #989ca6;
+
+  /* Type */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 4rem;
+  --text-display--letter-spacing: -0.02em;
+  --text-display-mobile: 2.25rem;
+  --text-display-mobile--line-height: 2.75rem;
+  --text-display-mobile--letter-spacing: -0.015em;
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.75rem;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2.25rem;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.75rem;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.875rem;
+  --text-body-lg--letter-spacing: 0.01em;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.625rem;
+  --text-body-md--letter-spacing: 0.01em;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-sm--letter-spacing: 0.015em;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* Shadow (hover and overlays only) */
+  --shadow-lift: 0 8px 24px -4px rgb(38 38 38 / 0.06);
+}

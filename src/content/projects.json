@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mi-diario-financiero",
+    "title": "Mi Diario Financiero",
+    "summary": "Personal finance app for conscious money tracking. Java 21 + Spring Boot 3.5 API (JWT, JPA, PostgreSQL) and a React 19 + TypeScript frontend. Now being reworked with an AI-native lifecycle: intent files, a staged plan and a weekly review agent.",
+    "tags": ["Java 21", "Spring Boot", "React", "TypeScript", "PostgreSQL"],
+    "link": "https://www.youtube.com/watch?v=AM_FFu9dAJQ",
+    "linkLabel": "Watch the demo"
+  },
+  {
+    "id": "airportops",
+    "title": "AirportOps",
+    "summary": "Real-time shift and turnaround coordinator inspired by airport ground handling. Phoenix LiveView and PubSub keep every screen in sync without custom client-side JavaScript, and Ecto changesets enforce business rules such as minimum rest periods. Deployed on Fly.io.",
+    "tags": ["Elixir", "Phoenix LiveView", "Ecto", "PostgreSQL", "Fly.io"],
+    "link": "https://github.com/EmilioChacon/AirportOps",
+    "linkLabel": "Source code"
+  },
+  {
+    "id": "this-portfolio",
+    "title": "This portfolio",
+    "summary": "React, Vite and Tailwind CSS, with every line of copy in JSON. Automated checks run before each build and block unapproved figures and unsafe content, and every change starts as an intent file in an AI-native lifecycle.",
+    "tags": ["React", "Vite", "Tailwind CSS", "Vitest", "GitHub Actions"],
+    "link": "https://github.com/EmilioChacon/PORTFOLIO-CV-2026",
+    "linkLabel": "Source and SDLC docs"
+  }
+]

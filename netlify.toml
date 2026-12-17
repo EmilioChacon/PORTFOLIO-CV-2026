@@ -1,0 +1,45 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # VITE_PUBLIC_POSTHOG_PROJECT_TOKEN and VITE_PUBLIC_POSTHOG_HOST are set in the Netlify UI, not here.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Old URLs from the previous site, so existing links keep working.
+[[redirects]]
+  from = "/diariofinanciero"
+  to = "https://www.youtube.com/watch?v=AM_FFu9dAJQ"
+  status = 301
+
+[[redirects]]
+  from = "/diariofinanciero.html"
+  to = "https://www.youtube.com/watch?v=AM_FFu9dAJQ"
+  status = 301
+
+# The CSM profile moved to the home page.
+[[redirects]]
+  from = "/csm/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/csm"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/csm/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/gracias.html"
+  to = "/"
+  status = 301

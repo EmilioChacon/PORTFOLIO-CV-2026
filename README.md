@@ -1,16 +1,25 @@
-# React + Vite
+# emiliochacon.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Source of [emiliochacon.dev](https://emiliochacon.dev): a two-page site about my work in
+Technical Customer Success and customer-facing engineering.
 
-Currently, two official plugins are available:
+- `/`: Technical Customer Success Manager (`/csm/` redirects here)
+- `/fde/`: Forward Deployed Engineer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with React 19, Vite and Tailwind CSS 4, hosted on Netlify. All copy lives in
+`src/content/*.json`, and a content validator runs before every build.
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+cp .env.example .env   # PostHog variables: required by npm run dev
+npm run dev
+```
 
-## Expanding the ESLint configuration
+`npm run check` runs lint, tests, content validation and the production build.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How it was built
+
+The site follows an AI-native lifecycle (plan, design, build, test, deploy, maintain).
+Each change starts as an intent file. See [`docs/sdlc/`](docs/sdlc/) and [`CLAUDE.md`](CLAUDE.md).

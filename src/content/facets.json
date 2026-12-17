@@ -1,0 +1,78 @@
+{
+  "csm": {
+    "meta": {
+      "title": "Emilio De La Peña Chacón · Technical Customer Success Manager",
+      "description": "Technical Customer Success Manager for B2B SaaS: onboarding, implementations, data migrations and hands-on troubleshooting of APIs and integrations.",
+      "path": "/"
+    },
+    "headline": "IT Customer Success Manager",
+    "showEmployer": true,
+    "lead": "I take operators from kickoff to go-live and stay with them after: onboarding, data migrations and team training.",
+    "pillars": [
+      {
+        "title": "Implementation & onboarding",
+        "body": "I take B2B customers from kickoff to go-live, including migrations from legacy systems and training for their teams, in English or Spanish."
+      },
+      {
+        "title": "Technical troubleshooting",
+        "body": "I dig into APIs, integrations and data flows myself before escalating, and use AI to diagnose faster."
+      },
+      {
+        "title": "Process improvement",
+        "body": "When a problem keeps coming back, I document it, fix it for the next customer and make sure Product hears about it."
+      },
+      {
+        "title": "Bridge between teams",
+        "body": "I talk to developers as a developer (Node.js, TypeScript, Stripe, webhooks, SQL), to Product about what customers need, and to CEOs and heads of operations in terms of adoption and value."
+      }
+    ],
+    "sections": ["pillars", "projects", "experience", "skillsEducation", "contact"],
+    "projectIds": ["mi-diario-financiero", "airportops", "this-portfolio"],
+    "skillGroups": ["customerSuccess", "technical", "aiWorkflows", "waysOfWorking"],
+    "metricIds": [],
+    "profileLinks": ["linkedin", "github"],
+    "crossLink": {
+      "text": "Looking for a Forward Deployed Engineer?",
+      "label": "See my FDE profile",
+      "href": "/fde/"
+    }
+  },
+  "fde": {
+    "meta": {
+      "title": "Emilio De La Peña Chacón · Forward Deployed Engineer",
+      "description": "Customer-facing engineer: REST and webhook integrations, Node.js and TypeScript, Stripe, and AI workflows with Claude Code, built next to the customer.",
+      "path": "/fde/"
+    },
+    "headline": "Forward Deployed Engineer",
+    "subtitle": "I build and debug integrations next to the customer.",
+    "lead": "I started as a full-stack developer on Kypiq (Node.js, TypeScript, Stripe and e-invoicing integrations) and now run SaaS and IoT implementations as a Technical CSM. That mix is the work I want to keep doing: understand the customer's problem, then build and debug the integration that solves it.",
+    "pillars": [
+      {
+        "title": "Integrations & APIs",
+        "body": "Built billing and e-invoicing integrations (Stripe, webhooks, certified e-invoicing), and I debug customers' integrations hands-on."
+      },
+      {
+        "title": "Building software",
+        "body": "Backend services with Node.js (NestJS), TypeScript and PostgreSQL in Docker; a real-time Elixir/Phoenix app deployed on Fly.io."
+      },
+      {
+        "title": "AI-native workflows",
+        "body": "I work with Claude Code (skills, subagents, hooks) and an AI-native lifecycle: intent files, specs and automated checks. This site is built that way."
+      },
+      {
+        "title": "Explaining tech to non-tech people",
+        "body": "I train customers' teams and translate between stakeholders and developers, as I did as Scrum Master."
+      }
+    ],
+    "sections": ["pillars", "projects", "experience", "skillsEducation", "contact"],
+    "projectIds": ["mi-diario-financiero", "airportops", "this-portfolio"],
+    "skillGroups": ["languagesFrameworks", "integrations", "dataInfra", "ai", "customerFacing"],
+    "metricIds": [],
+    "profileLinks": ["github"],
+    "crossLink": {
+      "text": "Looking for a Technical Customer Success Manager?",
+      "label": "See my CSM profile",
+      "href": "/"
+    }
+  }
+}

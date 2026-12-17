@@ -1,0 +1,62 @@
+{
+  "name": "Emilio De La Peña Chacón",
+  "shortName": "Emilio Chacón",
+  "location": "Madrid, Spain",
+  "city": "Madrid",
+  "timeZone": "Europe/Madrid",
+  "workMode": "Remote (EMEA)",
+  "languages": [
+    "English C1 (Cambridge)",
+    "Spanish (native)"
+  ],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/emilio-dlp-chacon/",
+    "github": "https://github.com/EmilioChacon",
+    "repo": "https://github.com/EmilioChacon/PORTFOLIO-CV-2026"
+  },
+  "now": {
+    "role": "IT Customer Success Manager",
+    "company": "Kinnovis",
+    "since": "Nov 2026",
+    "about": "Award-winning self-storage software: one platform for rentals, billing and access control, trusted by facilities across Europe and beyond."
+  },
+  "facts": [
+    { "label": "Based in", "value": "Madrid, Spain" },
+    { "label": "Works", "value": "Remote · EMEA" },
+    { "label": "Languages", "value": "English C1 · Spanish" }
+  ],
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "cta": {
+    "primary": "Get in touch",
+    "secondary": "More about me"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "lead": "Send me a message and I'll get back to you."
+  },
+  "sectionTitles": {
+    "pillars": {
+      "eyebrow": "Strengths",
+      "title": "What I bring"
+    },
+    "projects": {
+      "eyebrow": "Work",
+      "title": "Projects"
+    },
+    "experience": {
+      "eyebrow": "Experience",
+      "title": "Where I've worked"
+    },
+    "skillsEducation": {
+      "eyebrow": "Toolkit",
+      "title": "Skills & education"
+    }
+  }
+}
