@@ -4,6 +4,7 @@ import { validateContent, facetText } from './validate-content.mjs'
 import profile from '../src/content/profile.json'
 import facets from '../src/content/facets.json'
 import experience from '../src/content/experience.json'
+import employers from '../src/content/employers.json'
 import projects from '../src/content/projects.json'
 import skills from '../src/content/skills.json'
 import education from '../src/content/education.json'
@@ -52,7 +53,8 @@ function validFixture() {
         crossLink: { text: 'Looking for the other profile?', label: 'See it', href: '/' },
       }),
     },
-    experience: [{ id: 'e1', company: 'Acme', role: 'CSM', start: 'Nov 2026', bullets: ['Did things.'] }],
+    experience: [{ id: 'e1', group: 'acme', company: 'Acme', role: 'CSM', start: 'Nov 2026', bullets: ['Did things.'] }],
+    employers: [{ id: 'acme', name: 'Acme', mode: 'Remote', about: 'Makes things.' }],
     projects: [{ id: 'p1', title: 'P1', summary: 'S', tags: [], link: 'https://github.com/x/p1' }],
     skills: { core: { label: 'Core', items: ['SQL'] } },
     education: { education: [], certifications: [], languages: [] },
@@ -63,6 +65,18 @@ function validFixture() {
 describe('validateContent', () => {
   it('accepts a valid bundle', () => {
     expect(validateContent(validFixture())).toEqual([])
+  })
+
+  it('rejects a group with no employer', () => {
+    const b = validFixture()
+    b.experience[0].group = 'other'
+    expect(validateContent(b).join('\n')).toMatch(/group "other" has no entry in employers/)
+  })
+
+  it('rejects an employer without name, mode or about', () => {
+    const b = validFixture()
+    delete b.employers[0].about
+    expect(validateContent(b).join('\n')).toMatch(/employers\[0\] needs id, name, mode and about/)
   })
 
   it('rejects a metric without an approved date', () => {
@@ -175,7 +189,7 @@ describe('validateContent', () => {
   })
 
   it('accepts the real content', () => {
-    const real = { profile, facets, experience, projects, skills, education, metrics }
+    const real = { profile, facets, experience, employers, projects, skills, education, metrics }
     expect(validateContent(real)).toEqual([])
   })
 })
