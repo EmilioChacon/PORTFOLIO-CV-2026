@@ -45,7 +45,7 @@ function check(errors, condition, message) {
 }
 
 function checkStructure(bundle, errors) {
-  const { profile, facets, experience, projects, skills, metrics } = bundle
+  const { profile, facets, experience, employers, projects, skills, metrics } = bundle
   check(errors, profile?.name, 'profile.name is required')
   check(errors, profile?.links?.linkedin && profile?.links?.github, 'profile.links.linkedin and profile.links.github are required')
   check(errors, profile?.now?.role && profile?.now?.company && profile?.now?.since, 'profile.now needs role, company and since')
@@ -76,6 +76,14 @@ function checkStructure(bundle, errors) {
       if (typeof bullet === 'string') continue
       check(errors, metricIds.has(bullet?.metric), `experience[${i}]: bullet points to unknown metric "${bullet?.metric}"`)
     }
+  }
+
+  const employerIds = new Set((employers ?? []).map((employer) => employer.id))
+  for (const [i, employer] of (employers ?? []).entries()) {
+    check(errors, employer.id && employer.name && employer.mode && employer.about, `employers[${i}] needs id, name, mode and about`)
+  }
+  for (const group of new Set((experience ?? []).map((e) => e.group).filter(Boolean))) {
+    check(errors, employerIds.has(group), `experience: group "${group}" has no entry in employers.json`)
   }
 
   for (const [i, m] of (metrics ?? []).entries()) {
@@ -127,7 +135,7 @@ function loadJson(name) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const bundle = Object.fromEntries(
-    ['profile', 'facets', 'experience', 'projects', 'skills', 'education', 'metrics'].map((n) => [n, loadJson(n)]),
+    ['profile', 'facets', 'experience', 'employers', 'projects', 'skills', 'education', 'metrics'].map((n) => [n, loadJson(n)]),
   )
   const localBlocklist = new URL('../src/content/blocklist.local.json', import.meta.url)
   const blockedNames = existsSync(localBlocklist) ? JSON.parse(readFileSync(localBlocklist, 'utf8')).names ?? [] : []

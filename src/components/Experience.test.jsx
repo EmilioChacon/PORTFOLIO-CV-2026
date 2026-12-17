@@ -15,14 +15,32 @@ describe('Experience timeline', () => {
   it('groups the two Kinnovis roles in one card', () => {
     const { cards } = renderTimeline()
     expect(cards).toHaveLength(4)
-    const titles = within(cards[0]).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+    const titles = within(cards[0]).getAllByRole('heading', { level: 4 }).map((h) => h.textContent)
     expect(titles).toEqual(['IT Customer Success Manager', 'Full Stack Developer & Technical Support'])
   })
 
-  it('puts company and mode under each title', () => {
+  it('names the company under a grouped role only when it differs from the card', () => {
     const { container } = renderTimeline()
-    expect(container.textContent).toContain('Kinnovis · Remote · Full-time')
+    expect(container.textContent).not.toContain('Kinnovis · Remote · Full-time')
     expect(container.textContent).toContain('Kypiq · Remote · Full-time')
+    expect(container.textContent).toContain('Alicante Futura · Hybrid · Internship')
+  })
+
+  it('opens the Kinnovis card with the company and its total time', () => {
+    const { cards } = renderTimeline()
+    const text = cards[0].textContent
+    const firstRole = text.indexOf('IT Customer Success Manager')
+    for (const part of ['Kinnovis', 'Jul 2026 – Present', '6 months']) {
+      expect(text.indexOf(part)).toBeGreaterThan(-1)
+      expect(text.indexOf(part)).toBeLessThan(firstRole)
+    }
+    expect(within(cards[0]).getByRole('heading', { level: 3 })).toHaveTextContent('Kinnovis')
+  })
+
+  it('gives each role its own length inside the group', () => {
+    const { cards } = renderTimeline()
+    expect(within(cards[0]).getByText('2 months')).toBeInTheDocument()
+    expect(within(cards[0]).getByText('4 months')).toBeInTheDocument()
   })
 
   it('shows the two company descriptions', () => {
@@ -36,6 +54,7 @@ describe('Experience timeline', () => {
   it('computes each role length', () => {
     renderTimeline()
     expect(screen.getByText('2 months')).toBeInTheDocument()
+    expect(screen.getByText('6 months')).toBeInTheDocument()
     expect(screen.getAllByText('4 months')).toHaveLength(2)
     expect(screen.getByText('1 yr 10 months')).toBeInTheDocument()
     expect(screen.getByText('1 yr 1 month')).toBeInTheDocument()

@@ -14,6 +14,7 @@ React 19 + Vite multi-page build + Tailwind CSS 4. Hosted on Netlify. How it was
 - `facets.json`: one entry per page, `csm` (served at `/`) and `fde`: meta, headline, `showEmployer` or `subtitle`, lead, pillars, `sections` order, project, skill and metric ids, `profileLinks` and the footer `crossLink`.
 - `profile.json`: name, links, the hero clock (`city`, `timeZone`), the facts strip (`facts`), the current employer (`now.about`), menu and button labels.
 - `experience.json`: roles newest first. Optional `about` (one line on the company), `group` (consecutive roles sharing it go in one card) and `skillsLabel` (default "Skills").
+- `employers.json`: one entry per `group` (`name`, `mode`, `about`): the header of a card with several roles. Its total time is computed from the role dates.
 - `metrics.json`: every figure needs `approved: "YYYY-MM-DD"`. Experience bullets reference metrics as `{ "metric": "<id>" }`.
 - `scripts/validate-content.mjs`: runs before every build; a failing check stops the deploy.
 - `docs/sdlc/`: intent, spec and plan for each change (`NNN-topic/`), plus the design system.

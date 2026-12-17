@@ -79,7 +79,7 @@ Astro build use Inter, and Raleway's default old-style numerals hurt dates and f
 
 | Component | Spec |
 |---|---|
-| **Header** | floating bar, sticky 1rem from the top, max width 64rem, fully rounded, `surface` at 90% with a blur, 1px `border`. Name (to `#about`), section menu (from 768px up; the section in view gets an `olive-deep` underline) and a small primary button "Get in touch" |
+| **Header** | floating bar, sticky 1rem from the top, max width 64rem, fully rounded, `surface` at 90% with a blur, 1px `border`. Name (to `#about`). From 768px up: the section menu (the section in view gets an `olive-deep` underline) and a small primary button "Get in touch". Below 768px: two 44px round icon buttons, email (olive, to `#contact`) and menu (white, bordered), which opens a white panel under the bar with the five sections (the one in view on `olive-subtle`) |
 | **Primary button** | olive fill, white text, fully rounded, padding `0.75rem 1.5rem` (small: `0.5rem 1rem`); hover `olive-deep` |
 | **Secondary button** | transparent, 1px `border`, ink text, fully rounded; hover `surface-tinted` |
 | **Editorial link** | olive text with an underline that grows on hover |
@@ -89,7 +89,7 @@ Astro build use Inter, and Raleway's default old-style numerals hurt dates and f
 | **Facts strip** | under the hero buttons: three label/value pairs (`label` type in `terracotta-ink`, value in `ink`) split by hairlines, stacked on phones |
 | **Pillar card** | eyebrow "01", title, 2–3 lines of body, optional chips at the bottom |
 | **Index row** | list row with a hairline divider: `slate` numeral, semibold title, short description, chips on the right (they stack on mobile) |
-| **Timeline** | rail with one dot per card (olive with a ring for the current card, `slate` outline otherwise). Each role: title, **company** · mode, optional italic one-liner, a date pill on the right (olive when current, `surface-subtle` otherwise) with the computed length under it, bullets with olive dots (approved metrics: terracotta dot, ink text) and a `surface-subtle` pill bar labelled "Tech stack" or "Skills" |
+| **Timeline** | rail with one dot per card (olive with a ring for the current card, `slate` outline otherwise). A card with several roles at one company opens with a company header: name (`<h3>`), mode, italic one-liner, and a date pill with the total length; its roles use `<h4>` titles and show the company line only for another company. Each role: title, **company** · mode, optional italic one-liner, a date pill on the right (olive when current, `surface-subtle` otherwise) with the computed length under it, bullets with olive dots (approved metrics: terracotta dot, ink text) and a `surface-subtle` pill bar labelled "Tech stack" or "Skills" |
 | **Input** | `surface`, 1px `border`, `radius-md`; focus border `olive`, visible focus ring for keyboard users |
 
 Icons: `lucide-react` (already a dependency), 16–20px, `ink-muted` or `olive`.
