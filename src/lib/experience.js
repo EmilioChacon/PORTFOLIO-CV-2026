@@ -31,3 +31,11 @@ export function groupRoles(entries) {
   }
   return groups
 }
+
+// Dates of a group of roles: the earliest start and the latest end, with no end while any role is current.
+export function spanOf(roles) {
+  const byMonth = (field) => (a, b) => monthIndex(a[field]) - monthIndex(b[field])
+  const start = roles.toSorted(byMonth('start'))[0].start
+  const current = roles.some((role) => !role.end)
+  return { start, end: current ? undefined : roles.toSorted(byMonth('end')).at(-1).end }
+}
