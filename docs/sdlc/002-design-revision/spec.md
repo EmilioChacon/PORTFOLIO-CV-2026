@@ -17,7 +17,7 @@ replaces it (§1.2).
 | R2 | The page background is white (`#FFFFFF`), the white of the Stitch header. |
 | R3 | **Header:** a floating white bar with the name, the section menu *About · Projects · Experience · Skills · Contact* and a "Get in touch" button. Every link stays on the current page. The menu marks the section in view. |
 | R4 | **Hero:** clock line, title (`<h1>`), employer line, employer description, lead, two buttons and the facts strip, in that order. No location pill and no Now card. |
-| R5 | **Clock line:** the current time in Madrid, in bold ink, and how far it is from the visitor's own time ("6 h ahead of you (01:14 your time)", "4 h 30 min behind you…", "same time zone as you"). It is computed in the visitor's browser and refreshes on its own. Nothing about the visitor is sent or stored. If the visitor's time zone cannot be read, the line shows the Madrid time only. |
+| R5 | **Clock line:** the current time in Madrid, in bold ink, and how far it is from the visitor's own time ("6 h ahead of you (01:14 your time)", "4 h 30 min behind you…", "same time zone as you"). It is computed in the visitor's browser and refreshes on its own. The clock sends and stores nothing; the cookieless analytics from 001 records the browser time zone with each visit, as it already did. If the visitor's time zone cannot be read, the line shows the Madrid time only. |
 | R6 | **Buttons:** the primary one is "Get in touch" (to `#contact`) and the secondary one is "More about me ↓" (to `#experience`). No hero button leaves the site. |
 | R7 | **Experience timeline:** newest first, with the LinkedIn wording. Every role uses the same block: title first, then *company · mode*, then an optional one-line description of what the company or product is, and the dates on the right. Consecutive roles at the same employer share one card. Each role ends with a pill bar labelled "Tech stack" or "Skills". The length of each role ("4 months", "1 yr 10 months") is computed from its dates, counting the first and last month as LinkedIn does, worded "1 month", "4 months", "1 yr", "2 yrs", "1 yr 10 months". |
 | R8 | Both pages list all projects. Project links open in a new tab. |
@@ -62,7 +62,7 @@ Order (as in the Stitch design): Header → Hero (`#about`) → What I bring →
 - **Skills & education:** as in 001, with the page's skill order.
 - **Contact:**
   - the form, as in 001-R5;
-  - under it, small text links to the profiles this page allows: LinkedIn and GitHub on `/`, GitHub only on `/fde/`;
+  - beside it, the icon links from 001, limited to the profiles this page allows: LinkedIn and GitHub on `/`, GitHub only on `/fde/`;
   - the form's error message no longer mentions LinkedIn: *"Something went wrong. Please try again in a moment."*
 - **Footer:**
   - the cross-link (R10);
@@ -171,7 +171,7 @@ Order (as in the Stitch design): Header → Hero (`#about`) → What I bring →
 | Intent 002 constraint | Met by |
 |---|---|
 | 1. No hero action leaves the site | R6, R9, page tests |
-| 2. The visitor's time zone stays in their browser | R5, the clock component (no network call, nothing stored) |
+| 2. The clock sends nothing | R5, the clock component (no network call, nothing stored) |
 | 3. Existing links keep working | R1 redirects, `netlify.toml` test |
 | 4. MVP scope: copy carried over | §2 copy, mostly from 001 |
 | 001 constraints | §1.2 (unchanged requirements) |

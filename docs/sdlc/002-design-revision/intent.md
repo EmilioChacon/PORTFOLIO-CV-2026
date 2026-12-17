@@ -44,8 +44,9 @@ All of 001's constraints still apply (consistent with LinkedIn, no confidential 
 information, privacy, no overclaiming, English only, easy to update). In addition:
 
 1. **No action that leaves the site in the hero.** The main path is to contact or read more.
-2. **The visitor's time zone is used only in their browser.** Nothing about it is sent or
-   stored.
+2. **The clock sends nothing.** It reads the visitor's time zone in their browser and makes no
+   network call. The cookieless analytics from 001 records the browser time zone as a coarse
+   location, as it does for every visit.
 3. **Existing links keep working.** Anyone holding a `/csm/` link lands on the home page.
 4. **MVP scope.** The copy is carried over from 001 with the edits listed in the spec.
    Rewriting it is a separate, later change.
